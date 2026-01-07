@@ -1,0 +1,81 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
+.next/
+/.next/
+/out/
+frontend/.next/
+frontend/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+.env
+.env.*
+!.env.example
+!.env.production.example
+!.env.staging.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Root level files
+package-lock.json
+node_modules/
+
+# Java build files
+backend-java/target/
+backend-java/.mvn/
+
+# Go build files
+backend-go/bin/
+backend-go/dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Docker
+*.log
+docker-compose.override.yml
+
+# Secrets and certificates
+*.key
+*.pem
+*.crt
+*.p12
+*.jks
+secrets/
+ssl/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Cursor
+.cursor/
+

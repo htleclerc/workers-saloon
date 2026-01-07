@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nettoyer les sessions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #b91c1c;
+        }
+        .success {
+            background: #10b981;
+        }
+        .success:hover {
+            background: #059669;
+        }
+        .info {
+            background: #3b82f6;
+            color: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .warning {
+            background: #f59e0b;
+            color: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧹 Nettoyage des sessions</h1>
+        
+        <div class="info">
+            <strong>⚠️ Attention :</strong> Cette action va supprimer toutes les sessions actives.
+            Vous devrez vous reconnecter après le nettoyage.
+        </div>
+
+        <div id="status"></div>
+
+        <div style="margin-top: 30px;">
+            <button onclick="clearSessions()">Supprimer les sessions uniquement</button>
+            <button onclick="clearAll()" class="success">Tout nettoyer (Sessions + Utilisateurs + Salons)</button>
+        </div>
+
+        <div id="result" style="margin-top: 20px;"></div>
+    </div>
+
+    <script>
+        function clearSessions() {
+            try {
+                localStorage.removeItem('auth_session');
+                showResult('✅ Sessions supprimées avec succès !', 'success');
+                setTimeout(() => {
+                    window.location.href = '/login';
+                }, 2000);
+            } catch (error) {
+                showResult('❌ Erreur : ' + error.message, 'error');
+            }
+        }
+
+        function clearAll() {
+            if (!confirm('⚠️ Êtes-vous sûr de vouloir supprimer TOUTES les données (sessions, utilisateurs, salons) ? Cette action est irréversible !')) {
+                return;
+            }
+            
+            try {
+                localStorage.removeItem('auth_session');
+                localStorage.removeItem('auth_users');
+                localStorage.removeItem('auth_tenants');
+                
+                // Nettoyer aussi toutes les données des salons
+                const keys = Object.keys(localStorage);
+                keys.forEach(key => {
+                    if (key.startsWith('salon_')) {
+                        localStorage.removeItem(key);
+                    }
+                });
+                
+                showResult('✅ Toutes les données ont été supprimées !', 'success');
+                setTimeout(() => {
+                    window.location.href = '/register';
+                }, 2000);
+            } catch (error) {
+                showResult('❌ Erreur : ' + error.message, 'error');
+            }
+        }
+
+        function showResult(message, type) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `<div class="${type === 'success' ? 'success' : 'warning'}" style="margin-top: 20px;">${message}</div>`;
+        }
+
+        // Afficher l'état actuel
+        window.onload = function() {
+            const statusDiv = document.getElementById('status');
+            const hasSession = localStorage.getItem('auth_session');
+            const hasUsers = localStorage.getItem('auth_users');
+            const hasTenants = localStorage.getItem('auth_tenants');
+            
+            let status = '<div class="info"><strong>État actuel :</strong><ul style="margin: 10px 0; padding-left: 20px;">';
+            status += '<li>' + (hasSession ? '✅ Session active' : '❌ Aucune session') + '</li>';
+            status += '<li>' + (hasUsers ? '✅ Utilisateurs enregistrés' : '❌ Aucun utilisateur') + '</li>';
+            status += '<li>' + (hasTenants ? '✅ Salons enregistrés' : '❌ Aucun salon') + '</li>';
+            status += '</ul></div>';
+            statusDiv.innerHTML = status;
+        };
+    </script>
+</body>
+</html>
+

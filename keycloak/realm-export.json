@@ -1,0 +1,85 @@
+{
+  "realm": "workers-saloon",
+  "enabled": true,
+  "displayName": "Workers Saloon",
+  "accessTokenLifespan": 300,
+  "ssoSessionIdle": 1800,
+  "ssoSessionMax": 36000,
+  "clients": [
+    {
+      "clientId": "workers-frontend",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:3000/*",
+        "https://*/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000",
+        "https://*"
+      ],
+      "protocol": "openid-connect",
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "workers-backend-java",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "redirectUris": [
+        "http://localhost:8080/*"
+      ],
+      "protocol": "openid-connect",
+      "secret": "${KEYCLOAK_CLIENT_SECRET}"
+    },
+    {
+      "clientId": "workers-backend-go",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "redirectUris": [
+        "http://localhost:8081/*"
+      ],
+      "protocol": "openid-connect",
+      "secret": "${KEYCLOAK_CLIENT_SECRET}"
+    }
+  ],
+  "roles": {
+    "realm": [
+      {
+        "name": "super-admin",
+        "description": "Super administrateur avec tous les droits"
+      },
+      {
+        "name": "admin",
+        "description": "Administrateur saloon"
+      },
+      {
+        "name": "worker",
+        "description": "Worker"
+      },
+      {
+        "name": "user",
+        "description": "Utilisateur basique"
+      }
+    ]
+  },
+  "users": []
+}
+
+

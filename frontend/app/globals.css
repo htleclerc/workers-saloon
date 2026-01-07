@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+  --color-primary: #c026d3;
+  --color-primary-50: #fdf4ff;
+  --color-primary-100: #fae8ff;
+  --color-primary-200: #f5d0fe;
+  --color-primary-300: #f0abfc;
+  --color-primary-400: #e879f9;
+  --color-primary-500: #d946ef;
+  --color-primary-600: #c026d3;
+  --color-primary-700: #a21caf;
+  --color-primary-800: #86198f;
+  --color-primary-900: #701a75;
+  --color-secondary: #e879f9;
+}
+
+.dark {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 17, 24, 39;
+  --background-end-rgb: 31, 41, 55;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Classes personnalisées pour les couleurs primaires dynamiques */
+.bg-primary-custom {
+  background-color: var(--color-primary-600);
+}
+
+.bg-primary-custom-50 {
+  background-color: var(--color-primary-50);
+}
+
+.bg-primary-custom-100 {
+  background-color: var(--color-primary-100);
+}
+
+.bg-primary-custom-200 {
+  background-color: var(--color-primary-200);
+}
+
+.bg-primary-custom-300 {
+  background-color: var(--color-primary-300);
+}
+
+.bg-primary-custom-400 {
+  background-color: var(--color-primary-400);
+}
+
+.bg-primary-custom-500 {
+  background-color: var(--color-primary-500);
+}
+
+.bg-primary-custom-600 {
+  background-color: var(--color-primary-600);
+}
+
+.bg-primary-custom-700 {
+  background-color: var(--color-primary-700);
+}
+
+.bg-primary-custom-800 {
+  background-color: var(--color-primary-800);
+}
+
+.bg-primary-custom-900 {
+  background-color: var(--color-primary-900);
+}
+
+.text-primary-custom {
+  color: var(--color-primary-600);
+}
+
+.text-primary-custom-400 {
+  color: var(--color-primary-400);
+}
+
+.text-primary-custom-500 {
+  color: var(--color-primary-500);
+}
+
+.text-primary-custom-600 {
+  color: var(--color-primary-600);
+}
+
+.border-primary-custom {
+  border-color: var(--color-primary-500);
+}
+
+.border-primary-custom-400 {
+  border-color: var(--color-primary-400);
+}
+
+.border-primary-custom-500 {
+  border-color: var(--color-primary-500);
+}
+
+.ring-primary-custom {
+  --tw-ring-color: var(--color-primary-500);
+}
+
+.hover\:bg-primary-custom:hover {
+  background-color: var(--color-primary-700);
+}
+
+.hover\:bg-primary-custom-700:hover {
+  background-color: var(--color-primary-700);
+}
+
+.focus\:ring-primary-custom:focus {
+  --tw-ring-color: var(--color-primary-500);
+}
+
+.focus\:border-primary-custom:focus {
+  border-color: var(--color-primary-500);
+}
+
+/* Améliorations PWA et responsive */
+@media (max-width: 640px) {
+  /* Amélioration des formulaires sur mobile */
+  input, textarea, select {
+    font-size: 16px; /* Évite le zoom automatique sur iOS */
+  }
+}
+
+/* Styles pour le mode standalone PWA */
+@media (display-mode: standalone) {
+  body {
+    /* Ajustements spécifiques pour le mode PWA */
+  }
+}
+
+/* Amélioration du scroll sur mobile */
+html {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Styles améliorés pour les listes déroulantes */
+select {
+  @apply bg-white text-gray-900 border-gray-300 rounded-md shadow-sm;
+  @apply focus:ring-2 focus:ring-primary-500 focus:border-primary-500;
+  @apply transition-colors duration-200;
+}
+
+.dark select {
+  @apply bg-gray-800 text-gray-100 border-gray-600;
+  @apply focus:ring-primary-400 focus:border-primary-400;
+}
+
+select option {
+  @apply bg-white text-gray-900;
+}
+
+.dark select option {
+  @apply bg-gray-800 text-gray-100;
+}
+
+/* Styles pour les inputs */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+textarea {
+  @apply bg-white text-gray-900 border-gray-300;
+  @apply focus:ring-2 focus:ring-primary-500 focus:border-primary-500;
+  @apply transition-colors duration-200;
+}
+
+.dark input[type="text"],
+.dark input[type="email"],
+.dark input[type="tel"],
+.dark input[type="number"],
+.dark input[type="date"],
+.dark input[type="time"],
+.dark textarea {
+  @apply bg-gray-800 text-gray-100 border-gray-600;
+  @apply focus:ring-primary-400 focus:border-primary-400;
+}
+

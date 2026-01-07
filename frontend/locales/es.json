@@ -1,0 +1,171 @@
+{
+  "common": {
+    "worker": "Trabajador",
+    "workers": "Trabajadores",
+    "client": "Cliente",
+    "clients": "Clientes",
+    "revenue": "Ingreso",
+    "revenues": "Ingresos",
+    "expense": "Gasto",
+    "expenses": "Gastos",
+    "salary": "Salario",
+    "salaries": "Salarios",
+    "profit": "Beneficio",
+    "tax": "Impuesto",
+    "taxes": "Impuestos",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "add": "Añadir",
+    "search": "Buscar",
+    "filter": "Filtrar",
+    "all": "Todos",
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "unknown": "Desconocido",
+    "and": "y",
+    "loading": "Cargando...",
+    "total": "Total",
+    "preview": "Vista previa"
+  },
+  "navigation": {
+    "dashboard": "Panel de control",
+    "mySpace": "Mi Espacio",
+    "workers": "Trabajadores",
+    "revenues": "Ingresos",
+    "expenses": "Gastos",
+    "salaries": "Salarios",
+    "validation": "Validación",
+    "taxAndProfit": "Impuestos y Beneficios",
+    "settings": "Configuración",
+    "clients": "Clientes",
+    "appointments": "Citas"
+  },
+  "status": {
+    "pending": "Pendiente",
+    "validated": "Validada",
+    "rejected": "Rechazada"
+  },
+  "week": {
+    "week": "Semana",
+    "weekNumber": "Semana {number}"
+  },
+  "months": {
+    "jan": "Enero",
+    "feb": "Febrero",
+    "mar": "Marzo",
+    "apr": "Abril",
+    "may": "Mayo",
+    "jun": "Junio",
+    "jul": "Julio",
+    "aug": "Agosto",
+    "sep": "Septiembre",
+    "oct": "Octubre",
+    "nov": "Noviembre",
+    "dec": "Diciembre"
+  },
+  "language": {
+    "french": "Francés",
+    "english": "Inglés",
+    "spanish": "Español",
+    "selectLanguage": "Seleccionar idioma"
+  },
+  "expenseCategories": {
+    "loyer_bureau": "Alquiler de oficina",
+    "frais_loyer": "Gastos de alquiler",
+    "electricite": "Electricidad",
+    "reseaux_sociaux": "Marketing en redes sociales",
+    "publicite_google": "Anuncios de Google",
+    "nettoyage": "Limpieza",
+    "internet": "Internet",
+    "television": "TV",
+    "autre": "Otros gastos",
+    "fournitures": "Suministros"
+  },
+  "validation": {
+    "title": "Validación de servicios",
+    "description": "Valide o rechace los servicios enviados por los trabajadores",
+    "no_pending": "No hay servicios pendientes de validación",
+    "gross_price": "Precio bruto",
+    "workers": "Trabajadores",
+    "created_by": "Creado por",
+    "validate": "Validar",
+    "reject": "Rechazar",
+    "no_worker": "Sin trabajador"
+  },
+  "revenues": {
+    "title": "Ingresos diarios",
+    "add_new": "Añadir un nuevo servicio",
+    "new_service": "Nuevo servicio",
+    "total_revenues": "Ingresos totales",
+    "total_salaries": "Salarios totales",
+    "gross_price": "Precio bruto",
+    "all_weeks": "Todas las semanas",
+    "no_results": "No se encontraron ingresos",
+    "no_revenues": "No hay ingresos registrados",
+    "unknown_worker": "Trabajador desconocido",
+    "confirm_delete": "¿Está seguro de que desea eliminar este ingreso?"
+  },
+  "salaries": {
+    "title": "Salarios",
+    "weekly": "Semanal",
+    "monthly": "Mensual",
+    "total_revenues": "Ingresos totales",
+    "total_salaries": "Salarios totales",
+    "saloon_share": "Cuota del Salón",
+    "sharing_rate": "Tasa de participación",
+    "actions": "Acciones",
+    "view_details": "Ver detalles",
+    "no_salaries": "No se calculó ningún salario para este período"
+  },
+  "profits": {
+    "net_total": "Total Neto Ganado por el Salón",
+    "calculation": "Ingresos - Salarios - Gastos - Impuestos",
+    "saloon_share": "Cuota del Salón",
+    "revenues_minus_salaries": "Ingresos - Salarios",
+    "net_profit": "Beneficio Neto",
+    "monthly_overview": "Resumen Mensual",
+    "month": "Mes",
+    "profit_before_taxes": "Beneficio Antes de Impuestos"
+  },
+  "appointments": {
+    "new": "Nueva cita",
+    "all_statuses": "Todos los estados",
+    "no_results": "No se encontró ninguna cita",
+    "none": "No hay citas registradas",
+    "unknown_client": "Cliente desconocido",
+    "unknown_service": "Servicio desconocido",
+    "unknown_worker": "Trabajador desconocido",
+    "paid": "Pagado",
+    "at": "a las",
+    "confirm_delete": "¿Está seguro de que desea eliminar esta cita?",
+    "status": {
+      "planifie": "Planificado",
+      "confirme": "Confirmado",
+      "en_cours": "En curso",
+      "termine": "Completado",
+      "annule": "Cancelado"
+    }
+  },
+  "expenses": {
+    "new": "Nuevo gasto",
+    "total": "Total de gastos",
+    "all_categories": "Todas las categorías",
+    "no_results": "No se encontró ningún gasto",
+    "none": "No hay gastos registrados",
+    "confirm_delete": "¿Está seguro de que desea eliminar este gasto?",
+    "saloon1": "Salón 1",
+    "saloon2": "Salón 2",
+    "saloon1_2": "Salón 1 y 2"
+  },
+  "clients": {
+    "new": "Nuevo cliente",
+    "search_placeholder": "Buscar un cliente...",
+    "no_results": "No se encontró ningún cliente",
+    "none": "No hay clientes registrados",
+    "added_on": "Añadido el",
+    "confirm_delete": "¿Está seguro de que desea eliminar este cliente?"
+  }
+}
+
